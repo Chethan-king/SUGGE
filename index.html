@@ -1,0 +1,1721 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sugge - Pure Nutrition for Your Family</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&family=Open+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        :root {
+            --primary-green: #228B22; /* Darker green for header/buttons */
+            --accent-green: #44B24D; /* Lighter green for text highlights */
+            --primary-orange: #FF8C00; /* Orange for highlights/buttons */
+            --text-dark: #2C2C2C;
+            --text-medium: #555;
+            --text-light: #777;
+            --bg-light: #FBFBFB;
+            --bg-creamy: #FAFAFA;
+            --card-bg: #FFFFFF;
+            --border-light: #E0E0E0;
+            --footer-bg: #4F352C; /* Dark brown for footer */
+            --shadow-light: rgba(0, 0, 0, 0.08);
+            --shadow-medium: rgba(0, 0, 0, 0.12);
+            --border-radius-soft: 10px;
+            --font-heading: 'Montserrat', sans-serif;
+            --font-body: 'Open Sans', sans-serif;
+        }
+
+        /* Base styles */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: var(--font-body);
+            color: var(--text-medium);
+            line-height: 1.6;
+            background-color: var(--bg-light);
+        }
+
+        a {
+            text-decoration: none;
+            color: var(--primary-green);
+            transition: color 0.3s ease; /* Smooth transition for links */
+        }
+        a:hover {
+            color: var(--primary-orange);
+        }
+
+        /* Headings */
+        h1, h2, h3, h4, h5, h6 {
+            font-family: var(--font-heading);
+            color: var(--text-dark);
+            margin-bottom: 0.8em;
+            line-height: 1.2;
+        }
+
+        h1 { font-size: 3.2em; }
+        h2 { font-size: 2.5em; }
+        h3 { font-size: 1.8em; }
+        h4 { font-size: 1.4em; }
+
+        /* Container for content width */
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* Buttons */
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            padding: 14px 28px;
+            border-radius: var(--border-radius-soft);
+            font-size: 1.1em;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease, transform 0.2s ease; /* Smooth transitions for buttons */
+            white-space: nowrap;
+        }
+        .btn:hover {
+            transform: translateY(-2px); /* Subtle lift on hover */
+        }
+
+        .btn-primary {
+            background-color: var(--primary-green);
+            color: #fff;
+            border: none;
+        }
+        .btn-primary:hover {
+            background-color: #1a731a;
+            box-shadow: 0 4px 10px var(--shadow-medium);
+        }
+
+        .btn-secondary {
+            background-color: #fff;
+            color: var(--primary-green);
+            border: 1px solid var(--primary-green);
+        }
+        .btn-secondary:hover {
+            background-color: var(--bg-creamy); /* Match original subtle hover */
+            box-shadow: 0 4px 10px var(--shadow-light);
+        }
+
+        .btn-orange {
+            background-color: var(--primary-orange);
+            color: #fff;
+            border: none;
+        }
+        .btn-orange:hover {
+            background-color: #e67e00;
+            box-shadow: 0 4px 10px var(--shadow-medium);
+        }
+
+        .btn-pink {
+            background-color: #E9528D;
+            color: #fff;
+            border: none;
+        }
+        .btn-pink:hover {
+            background-color: #d13d78;
+            box-shadow: 0 4px 10px var(--shadow-medium);
+        }
+
+        /* Utility classes */
+        .text-green { color: var(--accent-green); }
+        .text-orange { color: var(--primary-orange); }
+        .text-center { text-align: center; }
+        .mt-4 { margin-top: 2rem; }
+        .mb-4 { margin-bottom: 2rem; }
+        .py-5 { padding-top: 5rem; padding-bottom: 5rem; }
+        .py-4 { padding-top: 4rem; padding-bottom: 4rem; }
+        .py-3 { padding-top: 3rem; padding-bottom: 3rem; }
+        .px-3 { padding-left: 1.5rem; padding-right: 1.5rem; }
+        .px-4 { padding-left: 2rem; padding-right: 2rem; }
+        .grid { display: grid; gap: 20px; }
+        .grid-2 { grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); }
+        .grid-3 { grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); }
+        .grid-4 { grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); }
+
+        /* Top Header (Desktop only - hidden on mobile for cleaner look) */
+        .top-header {
+            background-color: var(--primary-green);
+            color: #fff;
+            padding: 10px 0;
+            font-size: 0.9em;
+            display: flex;
+            justify-content: flex-end;
+            align-items: center;
+            position: relative;
+            z-index: 1000;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+        }
+        .top-header .contact-info {
+            display: flex;
+            align-items: center;
+            margin-right: 20px;
+        }
+        .top-header .contact-item {
+            display: flex;
+            align-items: center;
+            margin-left: 20px;
+        }
+        .top-header .contact-item i {
+            margin-right: 8px;
+        }
+        .top-header .contact-item a {
+            color: #fff;
+            transition: color 0.3s ease;
+        }
+        .top-header .contact-item a:hover {
+            color: var(--bg-creamy);
+        }
+        .top-header .btn {
+            font-size: 0.8em;
+            padding: 8px 15px;
+            background-color: #4CAF50;
+            border-radius: 5px;
+            margin-right: 20px;
+        }
+        .top-header .btn:hover {
+            background-color: #66BB6A;
+        }
+
+        /* Main Navigation Bar */
+        .main-nav {
+            background-color: var(--card-bg);
+            padding: 15px 0;
+            box-shadow: 0 2px 10px var(--shadow-light);
+            position: sticky;
+            top: 0;
+            z-index: 999;
+        }
+        .main-nav .container {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+        }
+        .main-nav .nav-logo {
+            display: flex;
+            align-items: center;
+            font-family: var(--font-heading);
+            font-size: 1.5em;
+            color: var(--primary-green);
+            text-transform: uppercase;
+            font-weight: 700;
+        }
+        .main-nav .nav-logo img {
+            height: 40px; /* Adjust logo size */
+            margin-right: 10px;
+            object-fit: contain;
+        }
+        .main-nav .nav-logo .logo-text {
+            display: flex;
+            flex-direction: column;
+            line-height: 1.2;
+            color: var(--text-dark);
+        }
+        .main-nav .nav-logo .logo-text span {
+            font-size: 0.7em;
+            font-weight: 400;
+            color: var(--text-medium);
+            text-transform: none;
+            white-space: nowrap; /* Prevent slogan from wrapping initially on desktop */
+        }
+
+        .main-nav .nav-links {
+            list-style: none;
+            display: flex;
+            gap: 30px;
+            margin: 0 20px;
+        }
+        .main-nav .nav-links a {
+            color: var(--text-dark);
+            font-weight: 600;
+            position: relative;
+            padding: 5px 0;
+            transition: color 0.3s ease;
+        }
+        .main-nav .nav-links a::after {
+            content: '';
+            position: absolute;
+            left: 0;
+            bottom: 0;
+            width: 0;
+            height: 2px;
+            background-color: var(--primary-orange);
+            transition: width 0.3s ease;
+        }
+        .main-nav .nav-links a:hover::after {
+            width: 100%;
+        }
+
+        .main-nav .nav-actions {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+        .main-nav .nav-icon {
+            color: var(--text-dark);
+            font-size: 1.2em;
+            padding: 5px;
+            position: relative;
+            transition: color 0.3s ease, transform 0.2s ease;
+        }
+        .main-nav .nav-icon:hover {
+            color: var(--primary-orange);
+            transform: scale(1.1);
+        }
+        .main-nav .nav-actions .btn {
+            padding: 10px 20px;
+            font-size: 0.95em;
+        }
+        .main-nav .cart-icon {
+            display: flex;
+            align-items: center;
+        }
+        .main-nav .cart-count {
+            background-color: var(--primary-orange);
+            color: #fff;
+            font-size: 0.75em;
+            font-weight: 700;
+            border-radius: 50%;
+            padding: 3px 7px;
+            position: absolute;
+            top: -5px;
+            right: -10px;
+            line-height: 1;
+            min-width: 20px; /* Ensure circular shape for single/double digits */
+            text-align: center;
+        }
+
+
+        /* Hero Section */
+        .hero {
+            background-color: var(--bg-creamy);
+            padding: 80px 0;
+            display: flex;
+            align-items: center;
+            position: relative;
+            overflow: hidden;
+        }
+        .hero::before { /* Subtle background shapes */
+            content: '';
+            position: absolute;
+            top: -50px; left: -50px;
+            width: 200px; height: 200px;
+            background: radial-gradient(circle, rgba(68, 178, 77, 0.1) 0%, transparent 70%);
+            border-radius: 50%;
+            z-index: 1;
+        }
+        .hero::after { /* Subtle background shapes */
+            content: '';
+            position: absolute;
+            bottom: -80px; right: -80px;
+            width: 300px; height: 300px;
+            background: radial-gradient(circle, rgba(255, 140, 0, 0.1) 0%, transparent 70%);
+            border-radius: 50%;
+            z-index: 1;
+        }
+
+        .hero .container {
+            display: flex;
+            align-items: center;
+            gap: 40px;
+            position: relative;
+            z-index: 2;
+        }
+        .hero-content {
+            flex: 1;
+            padding-right: 40px;
+        }
+        .hero-content h1 {
+            font-size: 3.8em;
+            margin-bottom: 20px;
+        }
+        .hero-content p {
+            font-size: 1.15em;
+            margin-bottom: 30px;
+            color: var(--text-dark);
+        }
+        .hero-features {
+            display: flex;
+            gap: 15px;
+            margin-bottom: 40px;
+            flex-wrap: wrap;
+        }
+        .feature-bubble {
+            background-color: #fff;
+            padding: 10px 20px;
+            border-radius: 30px;
+            border: 1px solid var(--border-light);
+            font-weight: 500;
+            display: flex;
+            align-items: center;
+            font-size: 0.95em;
+            transition: background-color 0.3s ease, transform 0.2s ease;
+        }
+        .feature-bubble:hover {
+            background-color: var(--bg-creamy);
+            transform: scale(1.03);
+        }
+        .feature-bubble::before {
+            content: '';
+            display: inline-block;
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            margin-right: 8px;
+        }
+        .feature-bubble:nth-child(1)::before { background-color: var(--accent-green); }
+        .feature-bubble:nth-child(2)::before { background-color: var(--primary-orange); }
+        .feature-bubble:nth-child(3)::before { background-color: #6C757D; }
+
+        .hero-actions {
+            display: flex;
+            gap: 15px;
+            margin-bottom: 40px;
+            flex-wrap: wrap;
+        }
+
+        .hero-summary-box {
+            background-color: #fff;
+            padding: 25px 35px;
+            border-radius: var(--border-radius-soft);
+            box-shadow: 0 5px 15px var(--shadow-light);
+            display: flex;
+            gap: 30px;
+            width: fit-content;
+            position: relative;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+        .hero-summary-box:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 25px var(--shadow-medium);
+        }
+        .hero-summary-box::before {
+            content: '';
+            position: absolute;
+            top: -15px; left: -15px;
+            width: 30px; height: 30px;
+            background: radial-gradient(circle, rgba(233, 82, 141, 0.2) 0%, transparent 70%);
+            border-radius: 50%;
+        }
+
+        .hero-summary-item h3 {
+            font-size: 2.5em;
+            font-weight: 700;
+            margin-bottom: 5px;
+        }
+        .hero-summary-item span {
+            font-size: 1em;
+            color: var(--text-light);
+        }
+        .hero-summary-item:first-child h3 { color: var(--primary-orange); }
+        .hero-summary-item:last-child h3 { color: var(--accent-green); }
+        .hero-summary-item:first-child { border-right: 1px solid var(--border-light); padding-right: 30px; }
+
+        .hero-image {
+            flex: 1;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            position: relative;
+        }
+        .hero-product-preview {
+            background-color: #fff;
+            border-radius: var(--border-radius-soft);
+            box-shadow: 0 10px 30px var(--shadow-medium);
+            padding: 25px;
+            width: 220px;
+            text-align: center;
+            position: absolute;
+        }
+        .hero-product-preview img {
+            max-width: 100px;
+            margin-bottom: 15px;
+        }
+        .hero-product-preview h4 {
+            font-size: 1.2em;
+            margin-bottom: 10px;
+        }
+        .hero-product-preview .price {
+            font-size: 1.3em;
+            font-weight: 700;
+            color: var(--primary-green);
+        }
+        .hero-product-1 {
+            top: 20px;
+            left: 50%;
+            transform: translateX(-100%);
+            background: linear-gradient(135deg, #fff0c7, #ffe89f);
+        }
+        .hero-product-2 {
+            bottom: 20px;
+            right: 50%;
+            transform: translateX(100%);
+            background: linear-gradient(135deg, #d4f8da, #b2f0bd);
+        }
+        .hero-product-2::before {
+            content: '';
+            position: absolute;
+            top: 15px; right: 15px;
+            width: 30px; height: 30px;
+            background: radial-gradient(circle, rgba(100, 100, 255, 0.2) 0%, transparent 70%);
+            border-radius: 50%;
+        }
+        .hero-product-1::before {
+            content: '';
+            position: absolute;
+            top: 15px; right: 15px;
+            width: 30px; height: 30px;
+            background: radial-gradient(circle, rgba(255, 230, 0, 0.2) 0%, transparent 70%);
+            border-radius: 50%;
+        }
+        /* Custom image placeholders for hero section */
+        .hero-product-preview .img-placeholder {
+            width: 100px;
+            height: 100px;
+            background-color: var(--border-light);
+            border-radius: 10px;
+            margin: 0 auto 15px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2em;
+            color: #aaa;
+        }
+        .hero-product-preview .img-placeholder.millet {
+            background-color: #FFF0C7;
+            color: #D4B14B;
+        }
+        .hero-product-preview .img-placeholder.ragi {
+            background-color: #D4F8DA;
+            color: #5BCF66;
+        }
+
+
+        /* Section Heading */
+        .section-heading {
+            text-align: center;
+            margin-bottom: 50px;
+            padding-top: 50px;
+        }
+        .section-heading h2 {
+            font-size: 2.8em;
+            position: relative;
+            display: inline-block;
+            margin-bottom: 15px;
+        }
+        .section-heading h2::after {
+            content: '';
+            position: absolute;
+            left: 50%;
+            bottom: -5px;
+            transform: translateX(-50%);
+            width: 60px;
+            height: 4px;
+            background-color: var(--primary-orange);
+            border-radius: 2px;
+        }
+        .section-heading p {
+            font-size: 1.15em;
+            max-width: 700px;
+            margin: 0 auto;
+            color: var(--text-dark);
+        }
+
+        /* Premium Products Section */
+        .products-section {
+            background-color: var(--bg-light);
+            padding: 80px 0;
+        }
+        .product-card-lg {
+            background-color: var(--card-bg);
+            border-radius: var(--border-radius-soft);
+            box-shadow: 0 10px 25px var(--shadow-light);
+            display: flex;
+            align-items: stretch;
+            margin-bottom: 40px;
+            overflow: hidden;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+        .product-card-lg:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 30px var(--shadow-medium);
+        }
+        .product-card-lg.reversed {
+            flex-direction: row-reverse;
+        }
+        .product-card-lg-image {
+            flex: 1;
+            position: relative;
+            min-height: 400px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        .product-card-lg-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+            border-radius: var(--border-radius-soft);
+            object-position: center;
+        }
+
+        .product-card-lg-content {
+            flex: 1;
+            padding: 40px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+        .product-card-lg-content .sugge-logo {
+            display: flex;
+            align-items: center;
+            margin-bottom: 20px;
+        }
+        .product-card-lg-content .sugge-logo img {
+            width: 50px;
+            height: 50px;
+            object-fit: contain;
+            margin-right: 10px;
+        }
+        .product-card-lg-content .sugge-logo span {
+            font-size: 1.1em;
+            font-weight: 600;
+            color: var(--primary-green);
+        }
+        .product-card-lg-content h3 {
+            font-size: 2em;
+            margin-bottom: 15px;
+        }
+        .product-card-lg-content p {
+            margin-bottom: 20px;
+            color: var(--text-dark);
+        }
+        .product-prices {
+            display: flex;
+            align-items: baseline;
+            margin-bottom: 25px;
+            gap: 10px;
+        }
+        .product-prices .current-price {
+            font-size: 2.2em;
+            font-weight: 700;
+            color: var(--primary-orange);
+        }
+        .product-prices .old-price {
+            font-size: 1.3em;
+            color: var(--text-light);
+            text-decoration: line-through;
+        }
+        .key-benefits {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 30px;
+            flex-wrap: wrap;
+        }
+        .key-benefit-tag {
+            background-color: #E6F3E6;
+            color: var(--primary-green);
+            padding: 8px 15px;
+            border-radius: 20px;
+            font-size: 0.9em;
+            font-weight: 600;
+            transition: background-color 0.3s ease, transform 0.2s ease;
+        }
+        .key-benefit-tag:hover {
+            background-color: #d4e9d4;
+            transform: scale(1.03);
+        }
+        .product-actions {
+            display: flex;
+            gap: 15px;
+            flex-wrap: wrap;
+        }
+        .product-card-lg .badge {
+            position: absolute;
+            top: 20px;
+            left: 20px;
+            background-color: var(--primary-orange);
+            color: white;
+            padding: 8px 12px;
+            border-radius: var(--border-radius-soft);
+            font-weight: 600;
+            font-size: 0.9em;
+            z-index: 10;
+        }
+        .product-card-lg .heart-icon {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            background-color: white;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #e9528d;
+            font-size: 1.2em;
+            box-shadow: 0 2px 5px var(--shadow-light);
+            cursor: pointer;
+            z-index: 10;
+            transition: color 0.3s ease, background-color 0.3s ease, transform 0.2s ease;
+        }
+        .product-card-lg .heart-icon:hover {
+            color: #fff;
+            background-color: #e9528d;
+            transform: scale(1.1);
+        }
+
+        /* Custom Quantities */
+        .custom-quantities {
+            background-color: var(--bg-creamy);
+            padding: 60px 0;
+            text-align: center;
+            margin-top: 40px;
+        }
+        .custom-quantities .container {
+            max-width: 800px;
+            background-color: var(--card-bg);
+            padding: 40px;
+            border-radius: var(--border-radius-soft);
+            box-shadow: 0 8px 20px var(--shadow-light);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+        .custom-quantities .container:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 25px var(--shadow-medium);
+        }
+        .custom-quantities h3 {
+            font-size: 2em;
+            margin-bottom: 20px;
+        }
+        .custom-quantities p {
+            font-size: 1.1em;
+            margin-bottom: 30px;
+            color: var(--text-dark);
+            max-width: 600px;
+        }
+
+        /* Why Choose Sugge */
+        .why-choose-us {
+            padding: 80px 0;
+            background-color: var(--bg-light);
+        }
+        .why-choose-us .section-heading {
+            padding-top: 0;
+        }
+        .why-card {
+            background-color: var(--card-bg);
+            padding: 30px;
+            border-radius: var(--border-radius-soft);
+            box-shadow: 0 5px 15px var(--shadow-light);
+            text-align: center;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: flex-start;
+            min-height: 250px;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+        .why-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 20px var(--shadow-medium);
+        }
+        .why-card .icon-wrapper {
+            width: 70px;
+            height: 70px;
+            border-radius: 50%;
+            background-color: #F8F8F8;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 20px;
+            font-size: 2.2em;
+            color: var(--primary-green);
+        }
+        .why-card .icon-wrapper.heart { color: #E9528D; }
+        .why-card .icon-wrapper.shield { color: #5BCF66; }
+        .why-card .icon-wrapper.bolt { color: #FFD700; }
+        .why-card .icon-wrapper.leaf { color: #4CAF50; }
+        .why-card .icon-wrapper.star { color: #FFA500; }
+        .why-card .icon-wrapper.flask { color: #6C757D; }
+
+        .why-card h4 {
+            font-size: 1.3em;
+            margin-bottom: 10px;
+        }
+        .why-card p {
+            font-size: 0.95em;
+            color: var(--text-dark);
+        }
+
+        /* How to Cook & Enjoy */
+        .how-to-cook {
+            background-color: var(--bg-creamy);
+            padding: 80px 0;
+        }
+        .how-to-cook .section-heading {
+            padding-top: 0;
+        }
+        .cook-card {
+            background-color: var(--card-bg);
+            padding: 30px;
+            border-radius: var(--border-radius-soft);
+            box-shadow: 0 5px 15px var(--shadow-light);
+            display: flex;
+            gap: 20px;
+            align-items: flex-start;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+        .cook-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 20px var(--shadow-medium);
+        }
+        .cook-card .number-circle {
+            width: 45px;
+            height: 45px;
+            border-radius: 50%;
+            background-color: var(--primary-orange);
+            color: #fff;
+            font-size: 1.5em;
+            font-weight: 700;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+        }
+        .cook-card h4 {
+            font-size: 1.3em;
+            margin-bottom: 8px;
+        }
+        .cook-card p {
+            font-size: 0.95em;
+            color: var(--text-dark);
+        }
+
+        /* Get in Touch */
+        .get-in-touch {
+            padding: 80px 0;
+            background-color: var(--bg-light);
+        }
+        .get-in-touch .section-heading {
+            padding-top: 0;
+        }
+        .contact-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 30px;
+            margin-bottom: 60px;
+        }
+        .contact-card {
+            background-color: var(--card-bg);
+            padding: 30px;
+            border-radius: var(--border-radius-soft);
+            box-shadow: 0 5px 15px var(--shadow-light);
+            text-align: center;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+        .contact-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 20px var(--shadow-medium);
+        }
+        .contact-card .icon-wrapper {
+            width: 80px;
+            height: 80px;
+            border-radius: 50%;
+            background-color: #E6F3E6;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 20px;
+            font-size: 2.5em;
+            color: var(--primary-green);
+        }
+        .contact-card .icon-wrapper.whatsapp { color: #25D366; }
+        .contact-card .icon-wrapper.instagram { color: #E9528D; }
+        .contact-card .icon-wrapper.email { color: #007BFF; }
+        .contact-card .icon-wrapper.call { color: var(--primary-orange); }
+
+        .contact-card h4 {
+            font-size: 1.4em;
+            margin-bottom: 10px;
+        }
+        .contact-card p {
+            font-size: 0.95em;
+            margin-bottom: 20px;
+            color: var(--text-dark);
+        }
+        .contact-card .btn {
+            font-size: 1em;
+            padding: 12px 25px;
+        }
+
+        .side-cards {
+            display: flex;
+            justify-content: space-between;
+            gap: 30px;
+            flex-wrap: wrap;
+        }
+        .side-card {
+            background-color: var(--card-bg);
+            padding: 35px;
+            border-radius: var(--border-radius-soft);
+            box-shadow: 0 5px 15px var(--shadow-light);
+            flex: 1;
+            min-width: 350px;
+            max-width: calc(50% - 15px);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+        .side-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 20px var(--shadow-medium);
+        }
+        .side-card h4 {
+            font-size: 1.6em;
+            display: flex;
+            align-items: center;
+            margin-bottom: 25px;
+        }
+        .side-card h4 i {
+            margin-right: 15px;
+            color: var(--primary-orange);
+            font-size: 1.3em;
+        }
+
+        .business-hours ul {
+            list-style: none;
+            margin-bottom: 20px;
+        }
+        .business-hours li {
+            display: flex;
+            justify-content: space-between;
+            padding: 8px 0;
+            border-bottom: 1px dotted var(--border-light);
+            font-size: 1.05em;
+        }
+        .business-hours li:last-child {
+            border-bottom: none;
+        }
+        .business-hours .note {
+            display: flex;
+            align-items: center;
+            font-size: 0.95em;
+            color: var(--accent-green);
+            font-weight: 600;
+        }
+        .business-hours .note i {
+            margin-right: 8px;
+        }
+
+        .quick-contact .contact-item {
+            display: flex;
+            align-items: center;
+            margin-bottom: 15px;
+            font-size: 1.05em;
+            color: var(--text-dark);
+        }
+        .quick-contact .contact-item i {
+            margin-right: 12px;
+            color: var(--primary-green);
+            font-size: 1.2em;
+        }
+        .quick-contact .contact-item a {
+            color: var(--text-dark);
+            transition: color 0.3s ease;
+        }
+        .quick-contact .contact-item a:hover {
+            color: var(--primary-green);
+        }
+        .quick-contact .btn {
+            width: 100%;
+            margin-top: 20px;
+        }
+
+        /* Footer */
+        .footer {
+            background-color: var(--footer-bg);
+            color: #E0E0E0;
+            padding: 60px 0 30px;
+            font-size: 0.95em;
+        }
+        .footer-content {
+            display: flex;
+            justify-content: space-between;
+            gap: 40px;
+            flex-wrap: wrap;
+            margin-bottom: 40px;
+        }
+        .footer-about {
+            flex: 2;
+            min-width: 300px;
+        }
+        .footer-about .sugge-logo {
+            display: flex;
+            align-items: center;
+            margin-bottom: 20px;
+        }
+        .footer-about .sugge-logo h3 {
+            color: #fff;
+            font-size: 1.8em;
+            margin: 0;
+            margin-right: 10px;
+        }
+        .footer-about .sugge-logo span {
+            color: #E0E0E0;
+            font-size: 0.9em;
+            font-weight: 400;
+            line-height: 1.2;
+        }
+        .footer-about p {
+            margin-bottom: 25px;
+            color: #E0E0E0;
+            max-width: 450px;
+        }
+        .footer-features {
+            display: flex;
+            gap: 15px;
+            flex-wrap: wrap;
+            margin-top: 20px;
+        }
+        .footer-feature-bubble {
+            background-color: rgba(255, 255, 255, 0.1);
+            color: #fff;
+            padding: 8px 18px;
+            border-radius: 30px;
+            font-size: 0.85em;
+            display: flex;
+            align-items: center;
+            font-weight: 500;
+            transition: background-color 0.3s ease, transform 0.2s ease;
+        }
+        .footer-feature-bubble:hover {
+            background-color: rgba(255, 255, 255, 0.2);
+            transform: scale(1.03);
+        }
+        .footer-feature-bubble i {
+            margin-right: 8px;
+            color: #fff;
+        }
+
+        .footer-links-col {
+            flex: 1;
+            min-width: 200px;
+        }
+        .footer-links-col h4 {
+            color: #fff;
+            font-size: 1.4em;
+            margin-bottom: 25px;
+            position: relative;
+        }
+        .footer-links-col h4::after {
+            content: '';
+            position: absolute;
+            left: 0;
+            bottom: -5px;
+            width: 40px;
+            height: 3px;
+            background-color: var(--primary-orange);
+            border-radius: 2px;
+        }
+        .footer-links-col ul {
+            list-style: none;
+        }
+        .footer-links-col li {
+            margin-bottom: 12px;
+        }
+        .footer-links-col a {
+            color: #E0E0E0;
+            transition: color 0.3s ease;
+        }
+        .footer-links-col a:hover {
+            color: #fff;
+        }
+        .footer-links-col .contact-item {
+            display: flex;
+            align-items: center;
+            margin-bottom: 12px;
+            color: #E0E0E0;
+        }
+        .footer-links-col .contact-item i {
+            margin-right: 10px;
+            font-size: 1.1em;
+            color: #E0E0E0;
+        }
+        .footer-links-col .btn {
+            width: fit-content;
+            margin-top: 15px;
+            font-size: 0.9em;
+            padding: 10px 20px;
+            background-color: var(--primary-green);
+            color: #fff;
+        }
+        .footer-links-col .btn:hover {
+            background-color: #1a731a;
+        }
+
+        .footer-bottom {
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            padding-top: 30px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 20px;
+            text-align: center;
+        }
+        .footer-bottom p {
+            margin: 0;
+            color: #E0E0E0;
+        }
+        .footer-socials {
+            display: flex;
+            gap: 15px;
+        }
+        .footer-socials a {
+            color: #fff;
+            font-size: 1.5em;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background-color: rgba(255, 255, 255, 0.15);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: background-color 0.3s ease, transform 0.2s ease;
+        }
+        .footer-socials a:hover {
+            background-color: rgba(255, 255, 255, 0.3);
+            transform: translateY(-3px);
+        }
+
+        /* --- Responsive Adjustments --- */
+
+        /* Desktop and Tablet Landscape */
+        @media (min-width: 769px) {
+            .main-nav .nav-logo .logo-text span {
+                white-space: nowrap; /* Keep slogan on one line on larger screens */
+            }
+        }
+
+        /* General small screen adjustments (Tablets & larger phones) */
+        @media (max-width: 1024px) {
+            .container {
+                padding: 0 15px; /* Slightly less horizontal padding */
+            }
+            h1 { font-size: 2.8em; }
+            h2 { font-size: 2.2em; }
+            .section-heading h2 { font-size: 2.2em; }
+            .hero-content h1 { font-size: 3em; }
+
+            .hero .container {
+                flex-direction: column;
+                text-align: center;
+            }
+            .hero-content {
+                padding-right: 0;
+                order: 2;
+                margin-bottom: 40px; /* Space between content and image */
+            }
+            .hero-image {
+                order: 1;
+                min-height: 250px; /* Adjust height for smaller screens */
+            }
+            .hero-product-1, .hero-product-2 {
+                position: static; /* Stack them statically */
+                transform: none;
+                margin: 20px auto; /* Center them */
+            }
+            .hero-summary-box {
+                flex-direction: column;
+                align-items: center;
+                width: 100%;
+                max-width: 350px; /* Constrain max width for better appearance */
+                margin: 0 auto; /* Center the box */
+            }
+            .hero-summary-item:first-child {
+                border-right: none;
+                padding-right: 0;
+                border-bottom: 1px solid var(--border-light);
+                padding-bottom: 15px;
+                margin-bottom: 15px;
+            }
+
+            .product-card-lg, .product-card-lg.reversed {
+                flex-direction: column;
+            }
+            .product-card-lg-content {
+                padding: 30px;
+            }
+
+            .grid-3, .grid-2, .contact-grid {
+                grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); /* Allow 2 columns if space, otherwise 1 */
+            }
+            .side-cards {
+                flex-direction: column;
+                gap: 20px;
+            }
+            .side-card {
+                max-width: 100%;
+                min-width: unset; /* Remove min-width constraint */
+            }
+
+            .footer-content {
+                flex-direction: column;
+                gap: 30px;
+                text-align: center;
+            }
+            .footer-links-col h4::after {
+                left: 50%;
+                transform: translateX(-50%);
+            }
+            .footer-links-col ul, .footer-links-col .contact-info {
+                text-align: center;
+            }
+            .footer-links-col .contact-item {
+                justify-content: center;
+            }
+            .footer-links-col .btn {
+                margin: 15px auto 0;
+            }
+            .footer-about .sugge-logo {
+                justify-content: center;
+            }
+            .footer-about p {
+                margin-left: auto;
+                margin-right: auto;
+            }
+            .footer-bottom {
+                flex-direction: column;
+            }
+            .footer-socials {
+                margin-top: 15px;
+            }
+        }
+
+        /* Mobile specific adjustments (Phones) */
+        @media (max-width: 768px) {
+            .top-header {
+                display: none; /* Hide top green bar on mobile */
+            }
+
+            .main-nav .container {
+                flex-direction: column; /* Stack logo and actions vertically */
+                align-items: center;
+                padding-bottom: 10px; /* Add some space below actions */
+            }
+            .main-nav .nav-logo {
+                margin-bottom: 15px;
+                margin-right: 0; /* Center logo */
+            }
+            .main-nav .nav-logo img {
+                height: 35px; /* Slightly smaller logo on mobile */
+            }
+            .main-nav .nav-logo .logo-text {
+                 /* Ensure slogan is visible on mobile */
+                text-align: center; /* Center the slogan text */
+            }
+            .main-nav .nav-logo .logo-text span {
+                font-size: 0.65em; /* Smaller slogan text */
+                white-space: normal; /* Allow slogan to wrap if needed */
+                padding: 0 5px; /* Small padding to prevent cutoff */
+            }
+
+            .main-nav .nav-links {
+                display: none; /* Hide main text links on mobile */
+            }
+            .main-nav .nav-actions {
+                width: 100%; /* Make actions take full width */
+                justify-content: space-around; /* Distribute icons evenly */
+                gap: 5px; /* Reduce gap between actions */
+                padding: 0 10px; /* Some padding for actions row */
+            }
+            .main-nav .nav-actions .btn {
+                flex-grow: 1; /* Make buttons expand to fill space */
+                margin: 0; /* Remove individual button margins */
+                font-size: 0.9em;
+                padding: 10px 12px;
+            }
+            .main-nav .nav-actions .nav-icon {
+                font-size: 1.4em; /* Larger icons for easier tapping */
+                flex-shrink: 0; /* Prevent icons from shrinking */
+                padding: 8px; /* Larger tap area */
+            }
+            .main-nav .cart-count {
+                top: -8px;
+                right: -8px;
+                font-size: 0.7em;
+                padding: 2px 6px;
+                min-width: 18px;
+                min-height: 18px;
+            }
+
+            h1 { font-size: 2.5em; }
+            h2 { font-size: 2em; }
+            h3 { font-size: 1.5em; }
+            .hero { padding: 50px 0; }
+            .hero-content h1 { font-size: 2.8em; }
+            .hero-content p { font-size: 1em; }
+            .hero-features, .hero-actions { justify-content: center; }
+            .section-heading h2 { font-size: 2em; }
+            .product-card-lg-content { padding: 25px; }
+            .product-prices .current-price { font-size: 1.8em; }
+            .product-prices .old-price { font-size: 1.1em; }
+            .key-benefits, .product-actions { justify-content: center; }
+            .custom-quantities .container { padding: 30px; }
+            .why-card, .cook-card, .contact-card { padding: 25px; }
+            .grid-3, .grid-2, .contact-grid {
+                grid-template-columns: 1fr; /* Force single column on smaller mobiles */
+            }
+        }
+
+        /* Even smaller screens (e.g., iPhone SE - less than 400px wide) */
+        @media (max-width: 400px) {
+            h1 { font-size: 2.2em; }
+            .hero-content h1 { font-size: 2.4em; }
+            .hero-content p { font-size: 0.9em; }
+            .section-heading h2 { font-size: 1.8em; }
+            .product-card-lg-content h3 { font-size: 1.6em; }
+            .product-prices .current-price { font-size: 1.5em; }
+            .product-prices .old-price { font-size: 1em; }
+            .btn {
+                padding: 10px 18px;
+                font-size: 1em;
+            }
+            .main-nav .nav-actions .btn {
+                padding: 8px 10px;
+                font-size: 0.8em;
+            }
+            .main-nav .nav-actions .nav-icon {
+                font-size: 1.3em;
+            }
+            .hero-product-preview {
+                width: 180px; /* Slightly smaller product previews */
+                padding: 20px;
+            }
+            .hero-product-preview .img-placeholder {
+                width: 80px;
+                height: 80px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Top Header (Visible on desktop/larger tablets, hidden on mobile) -->
+    <header class="top-header">
+        <div class="contact-info">
+            <div class="contact-item">
+                <i class="fab fa-whatsapp"></i> <a href="https://wa.me/919880695346" target="_blank">+91 9880695346</a>
+            </div>
+            <div class="contact-item">
+                <i class="fas fa-phone"></i> <a href="tel:+919880695346">+91 9880695346</a>
+            </div>
+            <a href="mailto:suggeanusha@gmail.com" class="btn">
+                <i class="far fa-envelope" style="margin-right: 8px;"></i> Message
+            </a>
+        </div>
+    </header>
+
+    <!-- Main Navigation Bar -->
+    <nav class="main-nav">
+        <div class="container">
+            <a href="#hero-section" class="nav-logo">
+                <img src="https://i.ibb.co/qYbv86P6/sugge.jpg" alt="Sugge Logo">
+                <div class="logo-text">
+                    SUGGE
+                    <span>Natural • Pure • Healthy</span>
+                </div>
+            </a>
+            <ul class="nav-links">
+                <li><a href="#hero-section">Home</a></li>
+                <li><a href="#products-section">Products</a></li>
+                <li><a href="#why-choose-us">Why Us</a></li>
+                <li><a href="#how-to-cook">How To</a></li>
+                <li><a href="#get-in-touch">Contact</a></li>
+            </ul>
+            <div class="nav-actions">
+                <a href="#" class="nav-icon cart-icon" id="mainCartIcon"><i class="fas fa-shopping-cart"></i><span class="cart-count">0</span></a>
+                <a href="https://wa.me/919880695346" target="_blank" class="btn btn-primary btn-order-now">Order Now</a>
+                <a href="tel:+919880695346" class="nav-icon"><i class="fas fa-phone"></i></a>
+                <a href="https://www.instagram.com/sugge.products/" target="_blank" class="nav-icon"><i class="fab fa-instagram"></i></a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero" id="hero-section">
+        <div class="container">
+            <div class="hero-content">
+                <h1>Pure <span class="text-orange">Nutrition</span> For Your <span class="text-green">Family</span></h1>
+                <p>Discover the ancient wisdom of millets and ragi with Sugge's premium organic products. Crafted with love for your family's health and happiness.</p>
+                <div class="hero-features">
+                    <div class="feature-bubble">100% Organic</div>
+                    <div class="feature-bubble">Pure & Natural</div>
+                    <div class="feature-bubble">Lab Tested</div>
+                </div>
+                <div class="hero-actions">
+                    <a href="https://wa.me/919880695346" target="_blank" class="btn btn-primary"><i class="fab fa-whatsapp" style="margin-right: 8px;"></i> Order via WhatsApp</a>
+                    <a href="#products-section" class="btn btn-secondary">View Products</a>
+                </div>
+                <div class="hero-summary-box">
+                    <div class="hero-summary-item">
+                        <h3>1000+</h3>
+                        <span>Happy Families</span>
+                    </div>
+                    <div class="hero-summary-item">
+                        <h3>100%</h3>
+                        <span>Satisfaction</span>
+                    </div>
+                </div>
+            </div>
+            <div class="hero-image">
+                <div class="hero-product-preview hero-product-1">
+                    <div class="img-placeholder millet">
+                        <i class="fas fa-seedling"></i>
+                    </div>
+                    <h4>Millet Powder</h4>
+                    <div class="price">₹599</div>
+                </div>
+                <div class="hero-product-preview hero-product-2">
+                    <div class="img-placeholder ragi">
+                        <i class="fas fa-seedling"></i>
+                    </div>
+                    <h4>Ragi Cerelac</h4>
+                    <div class="price">₹449</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Premium Products Section -->
+    <section class="products-section" id="products-section">
+        <div class="container">
+            <div class="section-heading">
+                <h2>Our Premium Products</h2>
+                <p>Discover our carefully crafted organic products made from the finest millets and ragi, bringing you nutrition that nature intended.</p>
+            </div>
+
+            <!-- Millet Powder Card (First Product) -->
+            <div class="product-card-lg">
+                <div class="product-card-lg-image">
+                    <img src="https://i.ibb.co/5xgwPy2C/Organic-millet-powder.png" alt="Premium Organic Millet Powder">
+                    <div class="heart-icon"><i class="far fa-heart"></i></div>
+                </div>
+                <div class="product-card-lg-content">
+                    <div class="sugge-logo">
+                        <img src="https://i.ibb.co/qYbv86P6/sugge.jpg" alt="Sugge Logo">
+                        <span>SUGGE <br> <small>Natural • Pure • Healthy</small></span>
+                    </div>
+                    <h3>Premium Organic Millet Powder</h3>
+                    <p>Pure organic millet powder rich in proteins, fiber and essential nutrients. Perfect for healthy living.</p>
+                    <div class="product-prices">
+                        <span class="current-price">₹599</span>
+                        <span class="old-price">₹799</span>
+                    </div>
+                    <div class="key-benefits">
+                        <span class="key-benefit-tag">High in protein and fiber</span>
+                        <span class="key-benefit-tag">Rich in antioxidants</span>
+                    </div>
+                    <div class="product-actions">
+                        <button class="btn btn-secondary add-to-cart-btn"><i class="fas fa-cart-plus" style="margin-right: 8px;"></i> Add to Cart</button>
+                        <a href="https://wa.me/919880695346" target="_blank" class="btn btn-primary"><i class="fab fa-whatsapp" style="margin-right: 8px;"></i> Order via WhatsApp</a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Ragi Cerelac Card (Second Product) -->
+            <div class="product-card-lg reversed">
+                <div class="product-card-lg-image">
+                    <img src="https://i.ibb.co/6JswffMS/unnamed.png" alt="Nutritious Ragi Cerelac">
+                    <div class="badge">25% OFF</div>
+                    <div class="heart-icon"><i class="far fa-heart"></i></div>
+                </div>
+                <div class="product-card-lg-content">
+                    <div class="sugge-logo">
+                        <img src="https://i.ibb.co/qYbv86P6/sugge.jpg" alt="Sugge Logo">
+                        <span>SUGGE <br> <small>Natural • Pure • Healthy</small></span>
+                    </div>
+                    <h3>Nutritious Ragi Cerelac</h3>
+                    <p>Wholesome ragi cerelac packed with calcium, iron and essential nutrients for growing children.</p>
+                    <div class="product-prices">
+                        <span class="current-price">₹449</span>
+                        <span class="old-price">₹599</span>
+                    </div>
+                    <div class="key-benefits">
+                        <span class="key-benefit-tag">Rich in calcium for strong bones</span>
+                        <span class="key-benefit-tag">High iron content prevents anemia</span>
+                    </div>
+                    <div class="product-actions">
+                        <button class="btn btn-secondary add-to-cart-btn"><i class="fas fa-cart-plus" style="margin-right: 8px;"></i> Add to Cart</button>
+                        <a href="https://wa.me/919880695346" target="_blank" class="btn btn-primary"><i class="fab fa-whatsapp" style="margin-right: 8px;"></i> Order via WhatsApp</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Need Custom Quantities? -->
+    <section class="custom-quantities" id="custom-quantities">
+        <div class="container">
+            <h3>Need Custom Quantities?</h3>
+            <p>Get in touch with us for bulk orders, custom packaging, or special requirements.</p>
+            <a href="mailto:suggeanusha@gmail.com" class="btn btn-orange">Contact Us</a>
+        </div>
+    </section>
+
+    <!-- Why Choose Sugge? -->
+    <section class="why-choose-us" id="why-choose-us">
+        <div class="container">
+            <div class="section-heading">
+                <h2>Why Choose <span class="text-green">Sugge</span>?</h2>
+                <p>Our products are more than just food - they're a commitment to your family's health and wellness.</p>
+            </div>
+            <div class="grid grid-3">
+                <div class="why-card">
+                    <div class="icon-wrapper heart"><i class="fas fa-heart"></i></div>
+                    <h4>Heart Healthy</h4>
+                    <p>Rich in fiber and antioxidants that support cardiovascular health and reduce cholesterol levels.</p>
+                </div>
+                <div class="why-card">
+                    <div class="icon-wrapper shield"><i class="fas fa-shield-alt"></i></div>
+                    <h4>Immunity Boost</h4>
+                    <p>Packed with essential vitamins and minerals that strengthen your immune system naturally.</p>
+                </div>
+                <div class="why-card">
+                    <div class="icon-wrapper bolt"><i class="fas fa-bolt"></i></div>
+                    <h4>Energy Rich</h4>
+                    <p>Complex carbohydrates provide sustained energy throughout the day without sugar spikes.</p>
+                </div>
+                <div class="why-card">
+                    <div class="icon-wrapper leaf"><i class="fas fa-leaf"></i></div>
+                    <h4>100% Natural</h4>
+                    <p>Organically grown without chemicals, pesticides, or artificial additives. Pure nature's goodness.</p>
+                </div>
+                <div class="why-card">
+                    <div class="icon-wrapper star"><i class="fas fa-star"></i></div>
+                    <h4>Premium Quality</h4>
+                    <p>Carefully selected grains processed with traditional methods to retain maximum nutrition.</p>
+                </div>
+                <div class="why-card">
+                    <div class="icon-wrapper flask"><i class="fas fa-flask"></i></div>
+                    <h4>Lab Tested</h4>
+                    <p>Every batch is tested for purity, quality, and nutritional content to ensure the best for your family.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- How to Cook & Enjoy -->
+    <section class="how-to-cook" id="how-to-cook">
+        <div class="container">
+            <div class="section-heading">
+                <h2>How to Cook & Enjoy</h2>
+                <p>Simple and delicious ways to incorporate our nutritious products into your daily meals.</p>
+            </div>
+            <div class="grid grid-2">
+                <div class="cook-card">
+                    <div class="number-circle">1</div>
+                    <div>
+                        <h4>Morning Porridge</h4>
+                        <p>Mix 2 tbsp with warm milk, add honey and nuts for a nutritious breakfast.</p>
+                    </div>
+                </div>
+                <div class="cook-card">
+                    <div class="number-circle">2</div>
+                    <div>
+                        <h4>Healthy Smoothie</h4>
+                        <p>Blend with fruits and yogurt for a protein-rich post-workout drink.</p>
+                    </div>
+                </div>
+                <div class="cook-card">
+                    <div class="number-circle">3</div>
+                    <div>
+                        <h4>Baby Food</h4>
+                        <p>Perfect first food for babies 6+ months. Easy to digest and nutritious.</p>
+                    </div>
+                </div>
+                <div class="cook-card">
+                    <div class="number-circle">4</div>
+                    <div>
+                        <h4>Baking Substitute</h4>
+                        <p>Replace 25% of flour with millet powder for healthier baked goods.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Get in Touch -->
+    <section class="get-in-touch" id="get-in-touch">
+        <div class="container">
+            <div class="section-heading">
+                <h2>Get in Touch</h2>
+                <p>We're here to help! Reach out to us for orders, questions, or just to say hello. Your satisfaction is our priority.</p>
+            </div>
+            <div class="contact-grid">
+                <div class="contact-card">
+                    <div class="icon-wrapper whatsapp"><i class="fab fa-whatsapp"></i></div>
+                    <h4>WhatsApp</h4>
+                    <p>Quick orders & instant support</p>
+                    <a href="https://wa.me/919880695346" target="_blank" class="btn btn-primary">Chat Now</a>
+                </div>
+                <div class="contact-card">
+                    <div class="icon-wrapper instagram"><i class="fab fa-instagram"></i></div>
+                    <h4>Instagram</h4>
+                    <p>Follow us for updates & recipes</p>
+                    <a href="https://www.instagram.com/sugge.products/" target="_blank" class="btn btn-pink">Follow Us</a>
+                </div>
+                <div class="contact-card">
+                    <div class="icon-wrapper email"><i class="far fa-envelope"></i></div>
+                    <h4>Email</h4>
+                    <p>Detailed inquiries & support</p>
+                    <a href="mailto:suggeanusha@gmail.com" class="btn btn-secondary">Send Email</a>
+                </div>
+                <div class="contact-card">
+                    <div class="icon-wrapper call"><i class="fas fa-phone-alt"></i></div>
+                    <h4>Call Us</h4>
+                    <p>Speak directly with our team</p>
+                    <a href="tel:+919880695346" class="btn btn-orange">Call Now</a>
+                </div>
+            </div>
+
+            <div class="side-cards">
+                <div class="side-card business-hours">
+                    <h4><i class="far fa-clock"></i> Business Hours</h4>
+                    <ul>
+                        <li><span>Monday - Friday</span> <span>9:00 AM - 7:00 PM</span></li>
+                        <li><span>Saturday</span> <span>9:00 AM - 5:00 PM</span></li>
+                        <li><span>Sunday</span> <span>10:00 AM - 4:00 PM</span></li>
+                    </ul>
+                    <div class="note"><i class="fas fa-check-circle"></i> We're online now! Fast response guaranteed.</div>
+                </div>
+                <div class="side-card quick-contact">
+                    <h4><i class="fas fa-map-marker-alt"></i> Quick Contact</h4>
+                    <div class="contact-item">
+                        <i class="fab fa-whatsapp"></i> WhatsApp & Phone: <a href="tel:+919880695346">+91 9880695346</a>
+                    </div>
+                    <div class="contact-item">
+                        <i class="far fa-envelope"></i> Email Support: <a href="mailto:suggeanusha@gmail.com">suggeanusha@gmail.com</a>
+                    </div>
+                    <div class="contact-item">
+                        <i class="fab fa-instagram"></i> Social Media: <a href="https://www.instagram.com/sugge.products/" target="_blank">@sugge.products</a>
+                    </div>
+                    <a href="https://wa.me/919880695346" target="_blank" class="btn btn-primary">Start Order Now</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-about">
+                    <div class="sugge-logo">
+                        <h3>SUGGE</h3>
+                        <span>Natural • Pure • Healthy</span>
+                    </div>
+                    <p>At Sugge, we believe in bringing you the purest nutrition from nature's bounty. Our organic millet and ragi products are crafted with love for your family's health and happiness.</p>
+                    <div class="footer-features">
+                        <div class="footer-feature-bubble"><i class="fas fa-leaf"></i> 100% Organic</div>
+                        <div class="footer-feature-bubble"><i class="fas fa-star"></i> Premium Quality</div>
+                        <div class="footer-feature-bubble"><i class="fas fa-heart"></i> Made with Love</div>
+                    </div>
+                </div>
+                <div class="footer-links-col">
+                    <h4>Our Products</h4>
+                    <ul>
+                        <li><a href="#products-section">Premium Organic Millet Powder</a></li>
+                        <li><a href="#products-section">Nutritious Ragi Cerelac</a></li>
+                        <li><a href="#custom-quantities">Custom Bulk Orders</a></li>
+                        <li><a href="#products-section">Gift Hampers</a></li>
+                    </ul>
+                </div>
+                <div class="footer-links-col">
+                    <h4>Get in Touch</h4>
+                    <div class="contact-item">
+                        <i class="fas fa-phone-alt"></i> <a href="tel:+919880695346">+91 9880695346</a>
+                    </div>
+                    <div class="contact-item">
+                        <i class="far fa-envelope"></i> <a href="mailto:suggeanusha@gmail.com">suggeanusha@gmail.com</a>
+                    </div>
+                    <div class="contact-item">
+                        <i class="fab fa-instagram"></i> <a href="https://www.instagram.com/sugge.products/" target="_blank">@sugge.products</a>
+                    </div>
+                    <a href="https://wa.me/919880695346" target="_blank" class="btn btn-primary">Quick Order</a>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2025 Sugge Foods. All rights reserved. Made with <i class="fas fa-heart" style="color: #E9528D; margin: 0 5px;"></i> for your family's health.</p>
+                <div class="footer-socials">
+                    <a href="https://wa.me/919880695346" target="_blank"><i class="fab fa-whatsapp"></i></a>
+                    <a href="https://www.instagram.com/sugge.products/" target="_blank"><i class="fab fa-instagram"></i></a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        document.querySelectorAll('.add-to-cart-btn').forEach(button => {
+            button.addEventListener('click', function() {
+                const originalText = this.innerHTML;
+                const originalBg = this.style.backgroundColor;
+                const originalBorderColor = this.style.borderColor;
+                const originalColor = this.style.color;
+
+                const cartCountElement = document.querySelector('.main-nav .cart-count');
+                let currentCount = parseInt(cartCountElement.textContent);
+
+                // Update button for feedback
+                this.innerHTML = '<i class="fas fa-check" style="margin-right: 8px;"></i> Added!';
+                this.style.backgroundColor = '#4CAF50'; /* Green background for added state */
+                this.style.borderColor = '#4CAF50';
+                this.style.color = '#fff';
+
+                // Increment cart count
+                cartCountElement.textContent = currentCount + 1;
+
+                // Reset button after 1.5 seconds
+                setTimeout(() => {
+                    this.innerHTML = originalText;
+                    this.style.backgroundColor = originalBg;
+                    this.style.borderColor = originalBorderColor;
+                    this.style.color = originalColor;
+                }, 1500);
+            });
+        });
+
+        // Functionality for the main cart icon in the navigation bar
+        document.getElementById('mainCartIcon').addEventListener('click', function(e) {
+            e.preventDefault(); // Prevent default link behavior
+            const cartCount = document.querySelector('.main-nav .cart-count').textContent;
+            alert(`You have ${cartCount} item(s) in your cart.`);
+            // In a real application, this would open a modal or navigate to a cart page.
+        });
+    </script>
+
+</body>
+</html>
